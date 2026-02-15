@@ -1,81 +1,33 @@
-export interface EnvaultSnapshot {
-  schemaVersion: string;
-  id: string;
-  name: string;
+import type { SnapshotMetadata } from "./metadata.types.js";
+import type { RuntimeState } from "./runtime.types.js";
+import type { ServiceState, PortState } from "./service.types.js";
 
-  metadata: SnapshotMetadata;
-
-  project: ProjectInfo;
-
-  runtimes: RuntimeState;
-
-  services: ServiceState[];
-
-  ports: PortState[];
-
-  git: GitState | null;
-}
-
-
-export interface SnapshotMetadata {
-  createdAt: string; // ISO
-  updatedAt: string; // ISO
-  os: OperatingSystem;
-  envaultVersion: string;
-}
+type PackageManager = "npm" | "yarn" | "pnpm" | "bun";
 
 export interface ProjectInfo {
-  name: string;
-  path: string;
-  packageManager?: "npm" | "yarn" | "pnpm" | "bun";
-}
-
-export interface ProjectInfo {
-  name: string;
-  path: string;
-  packageManager?: "npm" | "yarn" | "pnpm" | "bun";
-}
-
-export interface RuntimeState {
-  node?: NodeRuntime;
-  python?: PythonRuntime;
-}
-
-export interface NodeRuntime {
-  version: string;
-  manager: "nvm" | "fnm" | "volta" | "system" | "unknown";
-  globalPackages?: string[];
-}
-
-export interface PythonRuntime {
-  version: string;
-  venvPath?: string;
-  manager: "pyenv" | "venv" | "system" | "unknown";
+    name: string;
+    path: string;
+    packageManager?: PackageManager;
 }
 
 export interface GitState {
-  branch: string;
-  commit: string;
-  isDirty: boolean;
-  remote?: string;
+    branch: string;
+    commit: string;
+    isDirty: boolean;
+    remote?: string;
 }
 
-export interface ServiceState {
-  name: string;
-  command?: string;
-  pid?: number;
-  port?: number;
-  autoRestart?: boolean;
-}
+export interface EnvaultSnapshot {
+    schemaVersion: string;
+    id: string;
+    name: string;
 
-export interface PortState {
-  port: number;
-  protocol: "tcp" | "udp";
-  pid?: number;
-  processName?: string;
-}
+    metadata: SnapshotMetadata;
+    project: ProjectInfo;
 
-export type OperatingSystem =
-  | "linux"
-  | "macos"
-  | "windows";
+    runtimes: RuntimeState;
+    services: ServiceState[];
+    ports: PortState[];
+
+    git: GitState | null;
+}
